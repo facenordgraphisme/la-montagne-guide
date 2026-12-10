@@ -4,7 +4,7 @@ import React, { createContext, useContext } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { sanityTranslations } from '@/i18n/translations'
-import { isEnPath, toEnPath, toFrPath } from '@/lib/localePath'
+import { isEnPath } from '@/lib/localePath'
 import en from '@/i18n/dictionaries/en.json'
 import fr from '@/i18n/dictionaries/fr.json'
 
@@ -25,7 +25,6 @@ const dictionaries = { en, fr }
 
 interface LanguageContextType {
   language: Language
-  setLanguage: (lang: Language) => void
   t: (key: string) => string
   at: (text: any) => string
   atc: (text: any) => any
@@ -38,13 +37,6 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   const pathname = usePathname()
   // The URL decides the language, so crawlers and visitors always see the same thing
   const language: Language = isEnPath(pathname) ? 'en' : 'fr'
-
-  // Pages resolve a slug from the other language and redirect to their own (see the [slug] routes)
-  const setLanguage = (lang: Language) => {
-    if (lang === language) return
-    const current = pathname || '/'
-    window.location.assign(lang === 'en' ? toEnPath(current) : toFrPath(current))
-  }
 
   // Translation function for dictionary keys (e.g., 'nav.activities')
   const t = (key: string) => {
@@ -111,7 +103,7 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   }
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, at, atc, translatePortableText }}>
+    <LanguageContext.Provider value={{ language, t, at, atc, translatePortableText }}>
       {children}
     </LanguageContext.Provider>
   )

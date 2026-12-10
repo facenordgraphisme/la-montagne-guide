@@ -117,7 +117,8 @@ export default function ResourcesListClient({ resources, generalFaqs, categories
 
             return (
               <Link 
-                href={language === 'en' && res.slugEn ? `/en/ressources/${res.slugEn}` : `/ressources/${res.slug}`} 
+                href={language === 'en' && res.slugEn ? `/en/ressources/${res.slugEn}` : `/ressources/${res.slug}`}
+                noLocale={!res.slugEn}
                 key={res._id} 
                 className="group glass rounded-[40px] overflow-hidden flex flex-col h-full hover:border-accent transition-all duration-500 shadow-lg"
               >

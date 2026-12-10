@@ -7,7 +7,7 @@ import { VisualEditing } from 'next-sanity/visual-editing';
 import DraftModeBanner from '@/components/DraftModeBanner';
 
 import { client } from "@/sanity/lib/live";
-import { contactQuery, activitiesQuery, settingsQuery } from "@/sanity/lib/queries";
+import { contactQuery, activitiesQuery, settingsQuery, cgvSlugEnQuery } from "@/sanity/lib/queries";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 import { sortActivities } from "@/utils/activity";
@@ -99,10 +99,11 @@ export default async function RootLayout({
   const isDraftMode = (await draftMode()).isEnabled;
   const lang = await getLanguage();
 
-  const [contactData, activitiesData, settingsData] = await Promise.all([
+  const [contactData, activitiesData, settingsData, cgvSlugEn] = await Promise.all([
     client.fetch(contactQuery),
     client.fetch(activitiesQuery),
-    client.fetch(settingsQuery)
+    client.fetch(settingsQuery),
+    client.fetch<string | null>(cgvSlugEnQuery),
   ]);
   const phoneNumber = contactData?.phone;
   const whatsappNumber = settingsData?.whatsappNumber;
@@ -143,7 +144,7 @@ export default async function RootLayout({
             <AnnouncementBanner settings={settingsData} />
             <Navbar sanityActivities={sortedActivities} settingsData={settingsData} />
             {children}
-            <Footer contactData={contactData} settingsData={settingsData} />
+            <Footer contactData={contactData} settingsData={settingsData} cgvSlugEn={cgvSlugEn} />
             <WhatsAppButton
               phoneNumber={phoneNumber}
               whatsappNumber={whatsappNumber}

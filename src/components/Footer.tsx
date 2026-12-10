@@ -9,12 +9,14 @@ import { usePathname } from 'next/navigation'
 interface FooterProps {
   contactData?: any
   settingsData?: any
+  /** English slug of the terms of sale, so English pages link to it without a redirect */
+  cgvSlugEn?: string | null
 }
 
 import { useLanguage } from '@/context/LanguageContext'
 import ObfuscatedContact from './ObfuscatedContact'
 
-const Footer = ({ contactData, settingsData }: FooterProps) => {
+const Footer = ({ contactData, settingsData, cgvSlugEn }: FooterProps) => {
   const { at, t, language } = useLanguage()
   const pathname = usePathname()
   const { theme } = useTheme()
@@ -153,7 +155,7 @@ const Footer = ({ contactData, settingsData }: FooterProps) => {
           </div>
           <div className="flex gap-8">
             <Link href="/mentions-legales" noLocale className="hover:text-accent transition-colors">{at('Mentions Légales')}</Link>
-            <Link href="/ressources/conditions-de-vente" className="hover:text-accent transition-colors">{at('CGV')}</Link>
+            <Link href={language === 'en' && cgvSlugEn ? `/en/ressources/${cgvSlugEn}` : '/ressources/conditions-de-vente'} className="hover:text-accent transition-colors">{at('CGV')}</Link>
             <Link href="/confidentialite" noLocale className="hover:text-accent transition-colors">{at('Confidentialité')}</Link>
           </div>
         </div>

@@ -8,11 +8,12 @@ import { useTheme } from 'next-themes'
 import { Moon, Sun, Menu, X, ChevronDown } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { usePathname } from 'next/navigation'
+import LanguageSwitch from '@/components/LanguageSwitch'
 
 const Navbar = ({ sanityActivities, settingsData }: { sanityActivities?: any[], settingsData?: any }) => {
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
-  const { language, setLanguage, t, at } = useLanguage()
+  const { language, t, at } = useLanguage()
 
   // Masquer la Navbar dans le Studio Sanity
   if (pathname?.startsWith('/studio')) return null
@@ -136,26 +137,7 @@ const Navbar = ({ sanityActivities, settingsData }: { sanityActivities?: any[], 
 
         <div className="flex items-center gap-2 md:gap-4">
           {/* Language Switcher */}
-          <div className="flex items-center gap-2 mr-4 px-3 py-1 bg-foreground/5 rounded-full border border-border">
-            <button
-              onClick={() => setLanguage('fr')}
-              className={`w-6 h-6 rounded-full overflow-hidden transition-all duration-300 ${language === 'fr' ? 'ring-2 ring-accent scale-110' : 'opacity-40 hover:opacity-100'}`}
-              title="Français"
-              aria-label="Français"
-              aria-pressed={language === 'fr'}
-            >
-              <img src="/flags/fr.svg" alt="" className="w-full h-full object-cover" />
-            </button>
-            <button
-              onClick={() => setLanguage('en')}
-              className={`w-6 h-6 rounded-full overflow-hidden transition-all duration-300 ${language === 'en' ? 'ring-2 ring-accent scale-110' : 'opacity-40 hover:opacity-100'}`}
-              title="English"
-              aria-label="English"
-              aria-pressed={language === 'en'}
-            >
-              <img src="/flags/gb.svg" alt="" className="w-full h-full object-cover" />
-            </button>
-          </div>
+          <LanguageSwitch />
 
           {/* Theme Toggle */}
           {mounted && (
@@ -249,22 +231,7 @@ const Navbar = ({ sanityActivities, settingsData }: { sanityActivities?: any[], 
                 </Link>
               ))}
               {/* Mobile Language Switcher */}
-              <div className="flex items-center justify-center gap-6 mt-8 py-4 border-t border-white/10">
-                <button 
-                  onClick={() => setLanguage('fr')}
-                  className={`flex flex-col items-center gap-2 transition-all ${language === 'fr' ? 'scale-110' : 'opacity-40'}`}
-                >
-                  <img src="/flags/fr.svg" alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-accent/50" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white">Français</span>
-                </button>
-                <button 
-                  onClick={() => setLanguage('en')}
-                  className={`flex flex-col items-center gap-2 transition-all ${language === 'en' ? 'scale-110' : 'opacity-40'}`}
-                >
-                  <img src="/flags/gb.svg" alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-accent/50" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white">English</span>
-                </button>
-              </div>
+              <LanguageSwitch variant="menu" onNavigate={() => setIsOpen(false)} />
             </div>
           </motion.div>
         )}

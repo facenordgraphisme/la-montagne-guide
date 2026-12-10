@@ -570,6 +570,7 @@ export const postBySlugQuery = groq`*[_type == "post" && !(isHidden == true) && 
   "relatedActivities": coalesce(relatedActivities[!(@->isHidden == true)]-> {
     title,
     "slug": slug.current,
+    slugEn,
     "image": image.asset->url,
     basePrice,
     "categorySlug": activityType,
@@ -577,6 +578,7 @@ export const postBySlugQuery = groq`*[_type == "post" && !(isHidden == true) && 
   }, []) + *[_type == "sejour" && !(_id in path("drafts.**")) && !(isHidden == true) && !(_id in coalesce(^.relatedActivities[]._ref, [])) && count(autoRecommendRules[count(tags) > 0 && select(mode == "any" => count(tags[@._ref in ^.^.^.tags[]._ref]) > 0, count(tags[@._ref in ^.^.^.tags[]._ref]) == count(tags))]) > 0] | order(title asc) {
     title,
     "slug": slug.current,
+    slugEn,
     "image": image.asset->url,
     basePrice,
     "categorySlug": activityType,
@@ -754,6 +756,7 @@ export const resourceBySlugQuery = groq`*[_type == "resource" && slug.current ==
   "relatedActivities": relatedActivities[!(@->isHidden == true)]-> {
     title,
     "slug": slug.current,
+    slugEn,
     "image": image.asset->url,
     basePrice,
     duration,
@@ -773,6 +776,9 @@ export const resourceBySlugQuery = groq`*[_type == "resource" && slug.current ==
 // ── EN slug lookup queries ───────────────────────────────────────────────────
 
 export const postBySlugEnQuery = groq`*[_type == "post" && !(isHidden == true) && slugEn == $slug] | order(_createdAt asc) [0] { "slug": slug.current }`
+
+// English slug of the terms of sale, linked from the footer
+export const cgvSlugEnQuery = groq`*[_type == "resource" && slug.current == "conditions-de-vente"][0].slugEn`
 
 export const resourceBySlugEnQuery = groq`*[_type == "resource" && slugEn == $slug][0] { "slug": slug.current }`
 
