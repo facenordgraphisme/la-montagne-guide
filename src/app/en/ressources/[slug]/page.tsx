@@ -204,7 +204,7 @@ export default async function EnResourceDetailPage({ params }: { params: Promise
                         )}
                         <div className="overflow-hidden">
                           <h4 className="font-bold text-sm text-foreground group-hover:text-accent transition-colors line-clamp-1">{act.titleEn || act.title}</h4>
-                          <p className="text-[10px] font-black uppercase tracking-widest text-highlight mt-1">{act.basePrice || 'On request'}</p>
+                          <p className="text-[10px] font-black uppercase tracking-widest text-highlight mt-1">{act.basePriceEn || act.basePrice || 'On request'}</p>
                         </div>
                       </Link>
                     )

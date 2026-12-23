@@ -75,7 +75,7 @@ export default function BlogFilters({
           ref={inputRef}
           type="search"
           defaultValue={activeSearch || ''}
-          placeholder={at('Rechercher un article…')}
+          placeholder={at({ fr: 'Rechercher un article…', en: 'Search articles…' })}
           className="w-full pl-11 pr-10 py-3 rounded-full bg-foreground/5 border border-white/10 text-sm font-medium text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-accent/50 transition-colors"
         />
         {activeSearch ? (

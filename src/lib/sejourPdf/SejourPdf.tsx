@@ -190,7 +190,7 @@ export function SejourPdf({ sejour, lang, logo, siteUrl, pageUrl }: { sejour: Pd
   ] as [string, any][]).filter(([, v]) => v)
 
   const prices: [string, string][] = (sejour.prixToutCompris
-    ? [[L('Tout compris', 'All inclusive'), pick(sejour.prixToutComprisAmount, sejour.prixToutComprisAmountEn)]]
+    ? [[L('Prix du séjour', 'Trip price'), pick(sejour.prixToutComprisAmount, sejour.prixToutComprisAmountEn)]]
     : [
         [L('Encadrement', 'Guiding'), pick(sejour.priceEncadrement, sejour.priceEncadrementEn)],
         [L('Frais de séjour', 'Trip costs'), pick(sejour.priceFraisSejour, sejour.priceFraisSejourEn)],

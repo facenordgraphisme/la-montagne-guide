@@ -11,16 +11,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const [settingsData] = await Promise.all([
     client.fetch(settingsQuery)
   ]);
-  const { at } = await getServerTranslations();
+  const { at, lang } = await getServerTranslations();
 
-  const title = settingsData?.sortiesPageTitle 
-    ? `${at(settingsData.sortiesPageTitle)} | La Montagne Guide` 
+  const pageTitle = (lang === 'en' && settingsData?.sortiesPageTitleEn) || settingsData?.sortiesPageTitle;
+  const title = pageTitle
+    ? `${at(pageTitle)} | La Montagne Guide` 
     : `${at('Prochaines Sorties')} | La Montagne Guide`;
 
-  const rawDesc = settingsData?.sortiesPageDescription;
-  const description = rawDesc
-    ? toPlainText(at(rawDesc))
-    : at("Rejoignez-moi pour des aventures d'exception aux quatre coins du monde. Alpinisme, escalade, ski et voyages. Calendrier des départs collectifs.");
+  const rawDesc = lang === 'en' ? settingsData?.sortiesPageDescriptionEn : settingsData?.sortiesPageDescription;
+  const description = toPlainText(rawDesc).replace(/\s+/g, ' ').trim()
+    || (lang === 'en'
+      ? "Join me on upcoming group trips: mountaineering, climbing, ski touring and expeditions. Calendar of scheduled departures with a certified IFMGA mountain guide."
+      : "Rejoignez-moi pour des aventures d'exception aux quatre coins du monde. Alpinisme, escalade, ski et voyages. Calendrier des départs collectifs.");
 
   return {
     title,
@@ -34,13 +36,13 @@ export default async function SortiesPage() {
     client.fetch(sortiesQuery),
     client.fetch(settingsQuery)
   ]);
-  const { at, t, translatePortableText } = await getServerTranslations();
+  const { at, t, lang } = await getServerTranslations();
 
   const displayTitle = settingsData?.sortiesPageTitle 
     ? at(settingsData.sortiesPageTitle) 
     : at('PROCHAINS DÉPARTS');
-  const displayDescription = settingsData?.sortiesPageDescription
-    ? translatePortableText(settingsData.sortiesPageDescription)
+  const displayDescription = (lang === 'en' ? settingsData?.sortiesPageDescriptionEn?.length : settingsData?.sortiesPageDescription?.length)
+    ? (lang === 'en' ? settingsData.sortiesPageDescriptionEn : settingsData.sortiesPageDescription)
     : at("Une sélection d'aventures verticales et de voyages au long cours. Chaque sortie est encadrée personnellement pour garantir sécurité et immersion.");
 
   return (

@@ -14,15 +14,17 @@ export async function generateMetadata(): Promise<Metadata> {
   const [settingsData] = await Promise.all([
     client.fetch(settingsQuery)
   ]);
-  const { at } = await getServerTranslations();
+  const { at, lang } = await getServerTranslations();
 
-  const title = settingsData?.activitiesPageTitle 
-    ? `${at(settingsData.activitiesPageTitle)} | La Montagne Guide` 
+  const pageTitle = (lang === 'en' && settingsData?.activitiesPageTitleEn) || settingsData?.activitiesPageTitle;
+  const title = pageTitle
+    ? `${at(pageTitle)} | La Montagne Guide` 
     : `${at('Activités')} | La Montagne Guide`;
-  const rawDesc = settingsData?.activitiesPageDescription;
-  const description = rawDesc
-    ? toPlainText(at(rawDesc))
-    : at('Découvrez toutes les activités de montagne proposées : Alpinisme, Ski de Randonnée, Escalade, Cascade de Glace, Voyages lointains. Encadrement professionnel.');
+  const rawDesc = lang === 'en' ? settingsData?.activitiesPageDescriptionEn : settingsData?.activitiesPageDescription;
+  const description = toPlainText(rawDesc).replace(/\s+/g, ' ').trim()
+    || (lang === 'en'
+      ? "Discover all the mountain activities on offer: mountaineering, ski touring, rock climbing, ice climbing and trips abroad, led by a certified IFMGA mountain guide."
+      : 'Découvrez toutes les activités de montagne proposées : Alpinisme, Ski de Randonnée, Escalade, Cascade de Glace, Voyages lointains. Encadrement professionnel.');
 
   return {
     title,
@@ -84,8 +86,8 @@ export default async function ActivitesPage() {
   const displayTitle = settingsData?.activitiesPageTitle
     ? at(settingsData.activitiesPageTitle)
     : at('NOS ACTIVITÉS');
-  const displayDescription = settingsData?.activitiesPageDescription
-    ? translatePortableText(settingsData.activitiesPageDescription)
+  const displayDescription = (lang === 'en' ? settingsData?.activitiesPageDescriptionEn?.length : settingsData?.activitiesPageDescription?.length)
+    ? (lang === 'en' ? settingsData.activitiesPageDescriptionEn : settingsData.activitiesPageDescription)
     : at('Découvrez toutes les activités que je propose. Chaque sortie est encadrée avec passion et une sécurité absolue.');
 
   return (

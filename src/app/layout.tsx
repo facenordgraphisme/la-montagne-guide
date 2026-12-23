@@ -53,6 +53,9 @@ const FONT_VARIABLES: Record<string, string> = {
   inter: "--font-inter",
 };
 
+// Domain verification for the ChatGPT business profile
+const SITE_VERIFICATION = { 'business-profile-verification': 'oQBOzIf4RhAtwDqFdf_puBBRMR2JKkr_P9aPZPUi_gc' };
+
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const [settingsData, activeLanguage] = await Promise.all([
@@ -70,6 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
         ]
       },
       openGraph: await openGraphFor({}),
+      other: SITE_VERIFICATION,
     };
   } catch {
     return {
@@ -79,7 +83,8 @@ export async function generateMetadata(): Promise<Metadata> {
         icon: [
           { url: '/favicon.svg', type: 'image/svg+xml' }
         ]
-      }
+      },
+      other: SITE_VERIFICATION,
     };
   }
 }

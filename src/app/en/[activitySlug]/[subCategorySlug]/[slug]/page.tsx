@@ -293,7 +293,7 @@ export default async function EnSejourDetail({ params }: { params: Promise<{ act
                       {sejour.prixToutCompris ? (
                         sejour.prixToutComprisAmount ? (
                           <div className="flex justify-between items-baseline">
-                            <span className="text-[11px] font-bold text-foreground/50 uppercase tracking-wider">All-inclusive</span>
+                            <span className="text-[11px] font-bold text-foreground/50 uppercase tracking-wider">Trip price</span>
                             <span className="font-black text-highlight">{sejour.prixToutComprisAmountEn || sejour.prixToutComprisAmount}</span>
                           </div>
                         ) : null
@@ -338,14 +338,14 @@ export default async function EnSejourDetail({ params }: { params: Promise<{ act
                   </p>
                 </div>
 
-                {!sejour.hideUpcomingSorties && (
+                {/* Upcoming dates: shown only when dates are scheduled */}
+                {sejour.upcomingSorties?.length > 0 && (
                   <div className="glass p-8 rounded-[40px] border border-border shadow-xl">
                     <h4 className="text-xs font-black uppercase tracking-[0.2em] text-accent mb-6 flex items-center gap-2">
                       <Calendar size={14} />
                       Upcoming Dates
                     </h4>
-                    {sejour.upcomingSorties && sejour.upcomingSorties.length > 0 ? (
-                      <div className="space-y-3">
+                    <div className="space-y-3">
                         {sejour.upcomingSorties.map((s: any, i: number) => (
                           <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-foreground/5 border border-border">
                             <div className="flex flex-col">
@@ -360,11 +360,6 @@ export default async function EnSejourDetail({ params }: { params: Promise<{ act
                           </div>
                         ))}
                       </div>
-                    ) : (
-                      <div className="p-4 rounded-2xl bg-foreground/5 border border-dashed border-border text-center">
-                        <p className="text-xs font-bold text-foreground/40 uppercase tracking-widest">Dates on request</p>
-                      </div>
-                    )}
 
                     <div className="mt-6 space-y-4 p-5 rounded-3xl bg-accent/5 border border-accent/10 text-[11px] leading-relaxed text-foreground/70 font-medium">
                       {settingsData?.sejourSidebarNotice ? (

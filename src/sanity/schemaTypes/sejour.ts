@@ -548,6 +548,8 @@ export const sejourType = defineType({
       title: 'Masquer le bloc "Prochains Départs"',
       type: 'boolean',
       initialValue: false,
+      // No longer used: the block shows itself only when sorties are scheduled
+      hidden: true,
     }),
     defineField({
       name: 'hideGallery',

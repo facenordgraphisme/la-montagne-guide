@@ -318,12 +318,12 @@ export default async function PostDetail({ post: rawPost, forceLang }: Props) {
                           <Link key={act.slug} href={stayLink} className="group flex gap-3 items-center p-3 rounded-2xl hover:bg-foreground/5 border border-transparent hover:border-border transition-all duration-300">
                             {act.image && (
                               <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
-                                <Image src={act.image} alt={at(act.title)} fill sizes="56px" className="object-cover" />
+                                <Image src={act.image} alt={at({ fr: act.title, en: act.titleEn })} fill sizes="56px" className="object-cover" />
                               </div>
                             )}
                             <div className="overflow-hidden">
-                              <h4 className="font-bold text-sm text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-tight">{at(act.title)}</h4>
-                              <p className="text-[10px] font-black uppercase tracking-widest text-highlight mt-1">{act.basePrice ? at(act.basePrice) : at('Sur devis')}</p>
+                              <h4 className="font-bold text-sm text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-tight">{at({ fr: act.title, en: act.titleEn })}</h4>
+                              <p className="text-[10px] font-black uppercase tracking-widest text-highlight mt-1">{act.basePrice ? at({ fr: act.basePrice, en: act.basePriceEn }) : at('Sur devis')}</p>
                             </div>
                           </Link>
                         )

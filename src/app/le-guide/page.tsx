@@ -45,10 +45,19 @@ export async function generateMetadata(): Promise<Metadata> {
     client.fetch(guideQuery),
     client.fetch(settingsQuery)
   ]);
-  const { at } = await getServerTranslations();
+  const { at, lang } = await getServerTranslations();
 
-  const title = `${at(data?.titleNormal || 'Nicolas')} ${at(data?.titleAccent || 'Draperi')} - Guide UIAGM | La Montagne Guide`;
-  const description = data?.quote ? `"${at(data.quote)}" — Nicolas Draperi, guide de haute montagne.` : "Nicolas Draperi, guide de haute montagne certifié UIAGM. Découvrez mon parcours, ma philosophie et mes valeurs.";
+  const name = [at({ fr: data?.titleNormal, en: data?.titleNormalEn }) || 'Nicolas', at({ fr: data?.titleAccent, en: data?.titleAccentEn }) || 'Draperi']
+    .join(' ')
+    .toLowerCase()
+    .replace(/(^|\s)\S/g, (c: string) => c.toUpperCase());
+  const quote = lang === 'en' ? data?.quoteEn : data?.quote;
+  const title = lang === 'en'
+    ? `${name} - IFMGA Mountain Guide | La Montagne Guide`
+    : `${name} - Guide UIAGM | La Montagne Guide`;
+  const description = lang === 'en'
+    ? (quote ? `"${quote}" — ${name}, IFMGA certified high mountain guide. Discover my background, my approach and my values.` : `${name}, IFMGA certified high mountain guide. Discover my background, my approach and my values.`)
+    : (quote ? `"${quote}" — ${name}, guide de haute montagne.` : `${name}, guide de haute montagne certifié UIAGM. Découvrez mon parcours, ma philosophie et mes valeurs.`);
 
   return {
     title,

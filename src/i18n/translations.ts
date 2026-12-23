@@ -55,6 +55,7 @@ export const sanityTranslations: Record<string, string> = {
   "tout voir": "View all",
   "voir le séjour": "View trip",
   "sur devis": "On quote",
+  "séjours recommandés": "Recommended trips",
   "tous les séjours": "All trips",
   "toutes saisons": "All seasons",
   "été": "Summer",

@@ -569,18 +569,22 @@ export const postBySlugQuery = groq`*[_type == "post" && !(isHidden == true) && 
   // Hand-picked séjours first, then séjours with a tag rule matched by this post's tags (any or all of the rule's tags)
   "relatedActivities": coalesce(relatedActivities[!(@->isHidden == true)]-> {
     title,
+    titleEn,
     "slug": slug.current,
     slugEn,
     "image": image.asset->url,
     basePrice,
+    basePriceEn,
     "categorySlug": activityType,
     "subCategorySlug": subCategory->slug.current
   }, []) + *[_type == "sejour" && !(_id in path("drafts.**")) && !(isHidden == true) && !(_id in coalesce(^.relatedActivities[]._ref, [])) && count(autoRecommendRules[count(tags) > 0 && select(mode == "any" => count(tags[@._ref in ^.^.^.tags[]._ref]) > 0, count(tags[@._ref in ^.^.^.tags[]._ref]) == count(tags))]) > 0] | order(title asc) {
     title,
+    titleEn,
     "slug": slug.current,
     slugEn,
     "image": image.asset->url,
     basePrice,
+    basePriceEn,
     "categorySlug": activityType,
     "subCategorySlug": subCategory->slug.current
   },
@@ -755,10 +759,12 @@ export const resourceBySlugQuery = groq`*[_type == "resource" && slug.current ==
   },
   "relatedActivities": relatedActivities[!(@->isHidden == true)]-> {
     title,
+    titleEn,
     "slug": slug.current,
     slugEn,
     "image": image.asset->url,
     basePrice,
+    basePriceEn,
     duration,
     ${levelLabelProjection},
     "categorySlug": activityType,
